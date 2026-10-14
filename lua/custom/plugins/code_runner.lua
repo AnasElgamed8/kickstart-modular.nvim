@@ -21,6 +21,7 @@ require('code_runner').setup {
       '$dir/$fileNameWithoutExt',
     },
     c = 'cd $dir && gcc $fileName -o /tmp/$fileNameWithoutExt && /tmp/$fileNameWithoutExt',
+    cs = 'cd $dir && dotnet run',
   },
 }
 

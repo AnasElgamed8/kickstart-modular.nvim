@@ -3,7 +3,7 @@ local function gh(repo) return 'https://github.com/' .. repo end
 -- [[ Formatting ]]
 vim.pack.add { gh 'stevearc/conform.nvim' }
 require('conform').setup {
-  notify_on_error = false,
+  notify_on_error = true,
   format_on_save = function(bufnr)
     -- You can specify filetypes to autoformat on save here:
     local enabled_filetypes = {
@@ -11,9 +11,10 @@ require('conform').setup {
       python = true,
       markdown = true,
       go = true,
+      cs = true,
     }
     if enabled_filetypes[vim.bo[bufnr].filetype] then
-      return { timeout_ms = 500 }
+      return { timeout_ms = 2000 }
     else
       return nil
     end
@@ -28,6 +29,7 @@ require('conform').setup {
     -- python = { "isort", "black" },
     --
     python = { 'ruff_format' },
+    cs = { 'csharpier' },
     -- You can use 'stop_after_first' to run the first available formatter from the list
     -- javascript = { "prettierd", "prettier", stop_after_first = true },
   },
