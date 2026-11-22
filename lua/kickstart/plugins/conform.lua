@@ -28,6 +28,7 @@ require('conform').setup {
     -- Conform can also run multiple formatters sequentially
     -- python = { "isort", "black" },
     --
+    markdown = { 'prettier' },
     python = { 'ruff_format' },
     cs = { 'csharpier' },
     -- You can use 'stop_after_first' to run the first available formatter from the list
